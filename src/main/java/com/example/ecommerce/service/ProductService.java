@@ -126,4 +126,26 @@ public class ProductService {
                 .map(product -> convertToDTO(product))
                 .toList();
     }
+ // Get One Product By Category ID and Product ID
+    public ProductDTO getProductByCategoryAndProduct(
+            Long categoryId, Long productId) {
+
+        // Check whether category exists
+        if (!categoryRepository.existsById(categoryId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "Category not found");
+        }
+
+        // Find product belonging to that category
+        Product product = productRepository
+                .findByIdAndCategory_Id(productId, categoryId)
+                .orElseThrow(() ->
+                    new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Product not found in this category"));
+
+        return convertToDTO(product);
+    } 
+    
+    
 }

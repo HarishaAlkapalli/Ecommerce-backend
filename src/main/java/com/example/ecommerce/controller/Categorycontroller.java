@@ -8,7 +8,8 @@ import com.example.ecommerce.DTO.CategoryDTO;
 import com.example.ecommerce.DTO.ProductDTO;
 import com.example.ecommerce.service.CategoryService;
 import com.example.ecommerce.service.ProductService;
-
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 @RestController
 @RequestMapping("/api/categories")
@@ -68,5 +69,13 @@ public class Categorycontroller {
             @PathVariable Long id) {
 
         return productService.getProductsByCategory(id);
+    }
+    @GetMapping("/{categoryId}/products/{productId}")
+    public ProductDTO getProductByCategoryAndProduct(
+            @PathVariable Long categoryId,
+            @PathVariable Long productId) {
+
+        return productService.getProductByCategoryAndProduct(
+                categoryId, productId);
     }
 }
