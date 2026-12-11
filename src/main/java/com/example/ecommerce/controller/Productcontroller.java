@@ -4,6 +4,7 @@ package com.example.ecommerce.controller;
 
 import java.util.List;
 
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import com.example.ecommerce.DTO.ProductDTO;
@@ -23,7 +24,7 @@ public class Productcontroller {
 
     // Add Product
     @PostMapping
-    public ProductDTO addProduct(@RequestBody ProductDTO dto) {
+    public ProductDTO addProduct(@Validated@RequestBody ProductDTO dto) {
         return productService.addProduct(dto);
     }
 
@@ -32,7 +33,12 @@ public class Productcontroller {
     public List<ProductDTO> getAllProducts() {
         return productService.getAllProducts();
     }
+    @GetMapping("/category/{categoryId}")
+    public List<ProductDTO> getProductsByCategory(
+            @PathVariable Long categoryId) {
 
+        return productService.getProductsByCategory(categoryId);
+    }
     // Get Product By ID
     @GetMapping("/{id}")
     public ProductDTO getProductById(@PathVariable Long id) {

@@ -11,6 +11,10 @@ public class Product {
 	private String productName;
 	private double price;
 	private int quantity;
+    @Column(name = "image_url", length = 1000)
+    private String imageUrl;
+    @Column(name = "brand")
+    private String brand;
 	 @ManyToOne
 	    @JoinColumn(name = "category_id")
 	private Category category;
@@ -47,6 +51,18 @@ public class Product {
 	}
 	public void setCategory(Category category) {
 		this.category = category;
+	}
+	public String getImageUrl() {
+		return imageUrl;
+	}
+	public void setImageUrl(String imageUrl) {
+		this.imageUrl = imageUrl;
+	}
+	public String getBrand() {
+		return brand;
+	}
+	public void setBrand(String brand) {
+		this.brand = brand;
 	}
 	
 }

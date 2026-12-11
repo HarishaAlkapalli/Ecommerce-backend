@@ -96,6 +96,8 @@ public class ProductService {
         product.setPrice(dto.getPrice());
         product.setQuantity(dto.getQuantity());
         product.setCategory(category);
+        product.setImageUrl(dto.getImageUrl());
+        product.setBrand(dto.getBrand());
 
         Product updated = productRepository.save(product);
 
@@ -112,7 +114,7 @@ public class ProductService {
 
         productRepository.delete(product);
     }
-
+//*******
     // Get Products By Category ID
     public List<ProductDTO> getProductsByCategory(Long id) {
 
@@ -126,6 +128,7 @@ public class ProductService {
                 .map(product -> convertToDTO(product))
                 .toList();
     }
+    //************
  // Get One Product By Category ID and Product ID
     public ProductDTO getProductByCategoryAndProduct(
             Long categoryId, Long productId) {

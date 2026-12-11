@@ -13,5 +13,8 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     List<Product> findByCategoryId(Long categoryId);
 
     Optional<Product> findByIdAndCategory_Id(Long productId, Long categoryId);
-
+    List<Product> findByCategoryIdAndBrand(
+    	    Long categoryId,
+    	    String brand
+    	);
 }

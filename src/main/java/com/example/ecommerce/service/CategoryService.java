@@ -67,6 +67,7 @@ public class CategoryService {
 
         category.setCategoryName(dto.getCategoryName());
         category.setDescription(dto.getDescription());
+        category.setImageUrl(dto.getImageUrl());
 
         Category updated = categoryRepository.save(category);
 

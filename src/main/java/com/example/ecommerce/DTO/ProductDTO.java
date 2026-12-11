@@ -1,16 +1,34 @@
 package com.example.ecommerce.DTO;
 
+
+import jakarta.validation.constraints.*;
 public class ProductDTO {
 	private Long id;
+
+    @NotBlank(message = "Product name is required")
 	private String productName;
-
+    @NotNull(message = "Price is required")
+    @Positive(message = "Price must be greater than zero")
 	private double price;
+    @NotNull(message = "Quantity is required")
+	private Integer quantity;
 
-	private int quantity;
+    
 
+    @NotNull(message = "Category ID is required")
+    @Positive(message = "Invalid category ID")
 	private Long categoryId;
-
+	 @NotBlank(message = "Category name is required")
 	private String categoryName;
+	
+	    
+	 @NotBlank(message = "Brand is required")
+	private String brand;
+	 @Pattern(
+		        regexp = "^(https?://.+)?$",
+		        message = "Image URL must start with http:// or https://"
+		    )
+	private String imageUrl;
 
 	public ProductDTO() {
 		super();
@@ -64,6 +82,23 @@ public class ProductDTO {
 	public void setCategoryName(String categoryName) {
 		this.categoryName = categoryName;
 	}
+
+	public String getBrand() {
+		return brand;
+	}
+
+	public void setBrand(String brand) {
+		this.brand = brand;
+	}
+
+	public String getImageUrl() {
+		return imageUrl;
+	}
+
+	public void setImageUrl(String imageUrl) {
+		this.imageUrl = imageUrl;
+	}
+	
 	
 
 }

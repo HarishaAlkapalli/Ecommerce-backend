@@ -13,6 +13,10 @@ public class Category {
 private Long id;
 private String categoryName;
 private String description;
+@Column(name = "image_url", length = 1000)
+private String imageUrl;
+
+
 @OneToMany(mappedBy = "category")
 private List<Product> products;
 public Category() {
@@ -36,6 +40,12 @@ public String getDescription() {
 }
 public void setDescription(String description) {
 	this.description = description;
+}
+public String getImageUrl() {
+	return imageUrl;
+}
+public void setImageUrl(String imageUrl) {
+	this.imageUrl = imageUrl;
 }
 public List<Product> getProducts() {
 	return products;

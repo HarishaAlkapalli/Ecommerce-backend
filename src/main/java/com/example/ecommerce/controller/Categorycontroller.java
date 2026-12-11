@@ -55,6 +55,7 @@ public class Categorycontroller {
 
         return categoryService.updateCategory(id, dto);
     }
+    
 
     // Delete Category
     @DeleteMapping("/{id}")
@@ -78,4 +79,5 @@ public class Categorycontroller {
         return productService.getProductByCategoryAndProduct(
                 categoryId, productId);
     }
+    
 }
